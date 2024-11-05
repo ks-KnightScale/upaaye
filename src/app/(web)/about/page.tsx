@@ -1,9 +1,10 @@
+import { Sparkles } from "@/core/components/sparkles";
 import { Spotlight } from "@/core/components/spotlight";
 import {
   Book,
   HeartHandshake,
   Leaf,
-  Sparkles,
+  Sparkles as SparklesIcon,
   TrainTrack,
   Waypoints,
 } from "lucide-react";
@@ -11,25 +12,34 @@ import {
 const AboutPage = () => {
   return (
     <main className="min-h-screen relative overflow-x-hidden">
-      <Spotlight
+      {/* <Spotlight
         className="-top-60 left-0 md:left-60 md:-top-80"
         fill="white"
-      />
+      /> */}
       <div className="isolate py-[124px] sm:py-[160px] px-0 relative">
+        <div className="relative  h-80 w-screen overflow-hidden [mask-image:radial-gradient(50%_50%,white,transparent)] before:absolute before:inset-0 before:bg-[radial-gradient(circle_at_bottom_center,#6a2cd9,transparent_90%)] before:opacity-100  after:absolute after:border-2 after:-left-1/2 after:top-1/2 after:aspect-[1/1.8] after:w-[200%] after:rounded-[50%] after:border-b after:border-[#7876c566] after:bg-zinc-900">
+          <div className="absolute bottom-0 left-0 right-0 top-0 bg-[linear-gradient(to_right,#ffffff2c_1px,transparent_1px),linear-gradient(to_bottom,#3a3a3a01_1px,transparent_1px)] bg-[size:70px_80px] "></div>
+          <Sparkles
+            density={400}
+            size={1.4}
+            direction="top"
+            className="absolute inset-x-0 top-0 h-full w-full [mask-image:radial-gradient(50%_50%,white,transparent_85%)]"
+          />
+        </div>
+
+        {/* <div className="mx-auto -mt-52  w-screen max-w-2xl relative z-10">
+          <div className="bg-white backdrop-blur-lg border border-gray-800 p-4  w-28 h-28 mx-auto grid place-content-center rounded-full">
+            <div className=" w-12 h-12 translate-x-1 translate-y-1 mx-auto bg-black rounded-lg before:absolute relative before:w-full before:h-full before:bg-black/50 before:rounded-lg before:-top-2 before:-left-2"></div>
+          </div>
+        </div> */}
+        <article className="text-white pt-2 w-2/3 mx-auto block text-center z-10 relative -mt-10">
+          <h1 className="text-center text-5xl lg:text-7xl text-white font-medium py-3">
+            About Us
+          </h1>
+        </article>
+
         <div className="pl-[var(--page-padding-left)] pr-[var(--page-padding-right)] max-w-[calc(var(--page-max-width)+var(--page-padding-left)+var(--page-padding-right))] w-full mx-auto mb-24">
           <div className="flex flex-col relative">
-            <div
-              className="absolute left-0 top-0 h-auto w-full z-0 bg-clip-text text-transparent"
-              style={{
-                backgroundImage: `linear-gradient(0deg, #916cd5 4%, rgb(255, 255, 255) 68%)`,
-              }}
-            >
-              {/* <ScreenFitText text="About Us" /> */}
-              <div className="text-[14vw] lg:text-[11vw] text-center font-bold">
-                About Us
-              </div>
-            </div>
-
             <div className="relative z-10 mt-[120px] sm:mt-[130px] md:mt-[200px] lg:mt-[250px] before:content-[''] before:absolute before:left-0  before:-top-24 lg:before:-top-44 before:w-full before:h-24 lg:before:h-32 before:bg-gradient-to-b before:from-transparent before:to-[#08090a] animate-children">
               <div className="flex flex-col gap-5 h-[35vh] lg:h-[40vh] mt-10">
                 <div className="flex items-center gap-3 w-full">
@@ -105,21 +115,21 @@ const AboutPage = () => {
                   <div className="flex flex-col gap-3">
                     <div className="flex flex-row items-center gap-2">
                       <span>
-                        <Sparkles className="w-4 h-4" />
+                        <SparklesIcon className="w-4 h-4" />
                       </span>
                       <span className="font-bold">We listen.</span>
                       <span>Your story matters.</span>
                     </div>
                     <div className="flex flex-row items-center gap-2">
                       <span>
-                        <Sparkles className="w-4 h-4" />
+                        <SparklesIcon className="w-4 h-4" />
                       </span>
                       <span className="font-bold">We anaylze.</span>
                       <span>Your situation is unique.</span>
                     </div>
                     <div className="flex flex-row items-center gap-2">
                       <span>
-                        <Sparkles className="w-4 h-4" />
+                        <SparklesIcon className="w-4 h-4" />
                       </span>
                       <span className="font-bold">We act.</span>
                       <span>Your success is priority.</span>

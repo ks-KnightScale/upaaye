@@ -97,5 +97,25 @@ export const products = [
 ];
 
 export function Hero() {
-  return <HeroParallax products={products} />;
+  return (
+    <main className="relative">
+      <div
+        className="absolute top-0 left-0 w-full h-full content-[''] z-10 pointer-events-none bg-[url('https://res.cloudinary.com/dzl9yxixg/image/upload/noise_yvdidf.gif')]"
+        style={{ opacity: 0.05 }}
+      ></div>
+      <section className="2xl:h-[800px] sm:h-[500px] h-[450px] bg-gradient-to-t to-gray-800 from-gray-950 flex flex-col items-center justify-center text-white">
+        <div className="absolute bottom-0 left-0 right-0 top-0 bg-[linear-gradient(to_right,#4f4f4f2e_1px,transparent_1px),linear-gradient(to_bottom,#4f4f4f2e_1px,transparent_1px)] bg-[size:35px_34px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]"></div>
+
+        <h1 className="2xl:text-7xl text-5xl px-8 font-semibold text-center tracking-tight leading-[120%]">
+          Finance, Simplified.
+        </h1>
+        <p className="max-w-2xl text-base md:text-xl mt-8 text-center">
+          We build beautiful products with the latest technologies and
+          frameworks. We are a team of passionate developers and designers that
+          love to build amazing products.
+        </p>
+      </section>
+    </main>
+  );
+  // return <HeroParallax products={products} />;
 }

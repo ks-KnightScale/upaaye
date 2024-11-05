@@ -13,6 +13,8 @@
     "@radix-ui/react-select": "^2.1.1",
     "@remixicon/react": "^4.2.0",
     "@tabler/icons-react": "^3.14.0",
+    "@tsparticles/react": "^3.0.0",
+    "@tsparticles/slim": "^3.5.0",
     "ahooks": "^3.8.0",
     "clsx": "^2.1.1",
     "framer-motion": "^11.3.24",

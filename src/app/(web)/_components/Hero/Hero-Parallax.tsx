@@ -58,13 +58,13 @@ export const HeroParallax = ({
   return (
     <div
       ref={ref}
-      className="h-[300vh] py-40 overflow-hidden antialiased relative flex flex-col self-auto [perspective:1000px] [transform-style:preserve-3d]"
+      className="h-full py-40 overflow-hidden antialiased relative flex flex-col self-auto [perspective:1000px] [transform-style:preserve-3d]"
       style={{
         background: `linear-gradient(90deg, rgba(0,0,0,1) 0%, rgba(140,105,206,1) 48%, rgba(175,149,223,1) 100%)`,
       }}
     >
       <Header />
-      <motion.div
+      {/* <motion.div
         style={{
           rotateX,
           rotateZ,
@@ -100,7 +100,7 @@ export const HeroParallax = ({
             />
           ))}
         </motion.div>
-      </motion.div>
+      </motion.div> */}
     </div>
   );
 };

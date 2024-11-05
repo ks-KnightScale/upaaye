@@ -12,7 +12,7 @@ export default function Approach() {
         <LampContainer>
           <motion.h1
             initial={{ opacity: 0.5, y: 10 }}
-            whileInView={{ opacity: 1, y: -60 }}
+            whileInView={{ opacity: 1, y: -130 }}
             transition={{
               delay: 0.3,
               duration: 0.8,
@@ -25,8 +25,8 @@ export default function Approach() {
 
           <motion.div
             className="text-center"
-            initial={{ opacity: 0.5, y: 100 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0.5, y: 10 }}
+            whileInView={{ opacity: 1, y: -40 }}
             transition={{
               delay: 0.3,
               duration: 0.8,
@@ -37,19 +37,22 @@ export default function Approach() {
             guidance.
           </motion.div>
 
-          <div className="mt-1 flex flex-col items-center justify-center gap-6 text-4xl font-semibold text-white md:flex-row md:gap-4 translate-y-20 mb-3">
-            <span className="font-semibold">We</span>{" "}
-            <span className="font-semibold">Listen</span>{" "}
+          <div className="mt-1 flex items-center justify-center gap-6 text-xl lg:text-4xl font-semibold text-white flex-row md:gap-4 translate-y-20 mb-3">
+            <span className="font-semibold">We Listen</span>
+            {/* <span className="font-semibold">We</span>{" "}
+            <span className="font-semibold">Listen</span>{" "} */}
             {/* <Box front="Listen" bottom="Analyze" back="Act" top="Repeat" /> */}
           </div>
-          <div className="mt-1 flex flex-col items-center justify-center gap-6 text-4xl font-semibold text-white md:flex-row md:gap-4 translate-y-20 mb-3">
-            <span className="font-semibold">We</span>{" "}
-            <span className="font-semibold">Analyze</span>{" "}
+          <div className="mt-1 flex items-center justify-center gap-6 text-xl lg:text-4xl font-semibold text-white flex-row md:gap-4 translate-y-20 mb-3">
+            <span className="font-semibold">We Analyze</span>
+            {/* <span className="font-semibold">We</span>{" "}
+            <span className="font-semibold">Analyze</span>{" "} */}
             {/* <Box front="Listen" bottom="Analyze" back="Act" top="Repeat" /> */}
           </div>
-          <div className="mt-1 flex flex-col items-center justify-center gap-6 text-4xl font-semibold text-white md:flex-row md:gap-4 translate-y-20">
-            <span className="font-semibold">We</span>{" "}
-            <span className="font-semibold">Act</span>{" "}
+          <div className="mt-1 flex items-center justify-center gap-6 text-xl lg:text-4xl font-semibold text-white flex-row md:gap-4 translate-y-20">
+            <span className="font-semibold">We Act</span>
+            {/* <span className="font-semibold">We</span>{" "}
+            <span className="font-semibold">Act</span>{" "} */}
             {/* <Box front="Listen" bottom="Analyze" back="Act" top="Repeat" /> */}
           </div>
         </LampContainer>

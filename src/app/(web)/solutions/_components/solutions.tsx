@@ -6,6 +6,7 @@ import { PersonalSolutions } from "./personal-solutions/solutions";
 import { BusinessSolutions } from "./business-solutions/solutions";
 import Link from "next/link";
 import { Personal } from "./personal";
+import { Business } from "./business";
 
 export const Solutions = () => {
   const [which, setWhich] = useState<"personal" | "business">("personal");
@@ -42,7 +43,7 @@ export const Solutions = () => {
         </div> */}
       </div>
 
-      {which === "personal" ? <Personal /> : <BusinessSolutions />}
+      {which === "personal" ? <Personal /> : <Business />}
 
       <div className="mt-10">
         <div className="flex flex-col items-center justify-center gap-5">
