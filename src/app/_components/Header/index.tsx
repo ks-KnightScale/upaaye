@@ -5,6 +5,7 @@ import { useAnimate, motion, AnimationScope } from "framer-motion";
 import { FiMenu, FiArrowUpRight } from "react-icons/fi";
 import useMeasure from "react-use-measure";
 import Link from "next/link";
+import Image from "next/image";
 
 const Header = () => {
   return (
@@ -25,31 +26,31 @@ export const GlassNavigation = () => {
   const [hovered, setHovered] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
-  const [scope, animate] = useAnimate();
+  // const [scope, animate] = useAnimate();
   const navRef = useRef<HTMLDivElement | null>(null);
 
-  const handleMouseMove = ({ offsetX, offsetY, target }: MouseEvent) => {
-    // @ts-ignore
-    const isNavElement = [...target.classList].includes("glass-nav");
+  // const handleMouseMove = ({ offsetX, offsetY, target }: MouseEvent) => {
+  //   // @ts-ignore
+  //   const isNavElement = [...target.classList].includes("glass-nav");
 
-    if (isNavElement) {
-      setHovered(true);
+  //   if (isNavElement) {
+  //     setHovered(true);
 
-      const top = offsetY + "px";
-      const left = offsetX + "px";
+  //     const top = offsetY + "px";
+  //     const left = offsetX + "px";
 
-      animate(scope.current, { top, left }, { duration: 0 });
-    } else {
-      setHovered(false);
-    }
-  };
+  //     animate(scope.current, { top, left }, { duration: 0 });
+  //   } else {
+  //     setHovered(false);
+  //   }
+  // };
 
-  useEffect(() => {
-    navRef.current?.addEventListener("mousemove", handleMouseMove);
+  // useEffect(() => {
+  //   navRef.current?.addEventListener("mousemove", handleMouseMove);
 
-    return () =>
-      navRef.current?.removeEventListener("mousemove", handleMouseMove);
-  }, []);
+  //   return () =>
+  //     navRef.current?.removeEventListener("mousemove", handleMouseMove);
+  // }, []);
 
   return (
     <nav
@@ -58,10 +59,10 @@ export const GlassNavigation = () => {
       style={{
         cursor: hovered ? "none" : "auto",
       }}
-      className="glass-nav fixed left-0 right-0 top-0 z-10 mx-auto max-w-6xl overflow-hidden border-[1px] border-white/10 bg-gradient-to-br from-white/20 to-white/5 backdrop-blur-xl md:left-6 md:right-6 md:top-6 md:rounded-2xl"
+      className="glass-nav fixed left-0 right-0 top-0 z-10 mx-auto max-w-6xl overflow-hidden border-[1px] border-white/10  backdrop-blur-xl md:left-6 md:right-6 md:top-6 md:rounded-2xl"
     >
       <div className="glass-nav flex items-center justify-between px-5 py-5">
-        <Cursor hovered={hovered} scope={scope} />
+        {/* <Cursor hovered={hovered} scope={scope} /> */}
 
         <Links />
 
@@ -101,9 +102,12 @@ const Cursor = ({
 };
 
 const Logo = () => (
-  <span className="pointer-events-none relative left-0 top-[50%] z-10 text-4xl font-black text-white mix-blend-overlay md:absolute md:left-[50%] md:-translate-x-[50%] md:-translate-y-[50%]">
-    upaaye
-  </span>
+  <Link
+    href="/"
+    className="relative left-0 top-[50%] z-10 text-4xl font-black text-white mix-blend-overlay md:absolute md:left-[50%] md:-translate-x-[50%] md:-translate-y-[48%]"
+  >
+    <Image src="/logo.png" alt="Logo" width={100} height={100} />
+  </Link>
 );
 
 const Links = () => (
@@ -146,7 +150,7 @@ const Buttons = ({
 }) => (
   <div className="flex items-center gap-4">
     <div className="hidden lg:block">
-      {/* <GlassLink text="Calculators" url={"/calculators"} /> */}
+      <GlassLink text="Calculators" url={"/calculators"} />
       <GlassLink text="Contact" url={"/contact"} />
     </div>
 

@@ -20,7 +20,7 @@ export const HorizontalScroll = ({
     target: targetRef,
   });
 
-  const x = useTransform(scrollYProgress, [0, 1], ["40%", "-95%"]);
+  const x = useTransform(scrollYProgress, [0, 1], ["10%", "-85%"]);
 
   return (
     <section

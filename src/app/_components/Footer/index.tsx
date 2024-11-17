@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 
 const Footer = () => {
@@ -6,7 +7,7 @@ const Footer = () => {
       <div className="mx-auto grid w-full max-w-6xl grid-cols-2 gap-12 md:grid-cols-[1fr,_175px,_175px,_175px]">
         <div className="flex flex-col items-start gap-4">
           <div className="relative">
-            <div className="text-3xl font-bold">upaaye.</div>
+            <Image src="/logo.png" alt="Logo" width={100} height={100} />
           </div>
         </div>
 
@@ -17,18 +18,6 @@ const Footer = () => {
             className="flex items-center gap-2 text-sm text-neutral-300 transition-colors hover:text-uppaye"
           >
             Instagram
-          </Link>
-          <Link
-            href="#"
-            className="flex items-center gap-2 text-sm text-neutral-300 transition-colors hover:text-uppaye"
-          >
-            Twitter
-          </Link>
-          <Link
-            href="#"
-            className="flex items-center gap-2 text-sm text-neutral-300 transition-colors hover:text-uppaye"
-          >
-            Something else
           </Link>
         </div>
 
