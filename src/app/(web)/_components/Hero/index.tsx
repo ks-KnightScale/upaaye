@@ -109,11 +109,11 @@ export function Hero() {
         <h1 className="2xl:text-7xl text-5xl px-8 font-semibold text-center tracking-tight leading-[120%]">
           Finance, Simplified.
         </h1>
-        <p className="max-w-2xl text-base md:text-xl mt-8 text-center">
+        {/* <p className="max-w-2xl text-base md:text-xl mt-8 text-center">
           We build beautiful products with the latest technologies and
           frameworks. We are a team of passionate developers and designers that
           love to build amazing products.
-        </p>
+        </p> */}
       </section>
     </main>
   );
