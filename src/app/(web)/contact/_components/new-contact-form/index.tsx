@@ -3,6 +3,8 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQueryState } from "nuqs";
 import { useForm, FormProvider } from "react-hook-form";
+import { useState, useTransition } from "react";
+import { toast } from "sonner";
 import { z } from "zod";
 import { AnimatePresence, motion } from "framer-motion";
 import { cn } from "@/lib/utils";
@@ -13,12 +15,12 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/core/components/ui/Select";
+import { sendContactEmailAction } from "./email-action";
 
 const contactFormSchema = z.object({
   name: z.string(),
   email: z.string().email(),
   whatRepresent: z.string(), // individual or business
-  businessName: z.string().optional(),
   interestedInService: z.string(),
   consultationTime: z.string(),
   query: z.string(),
@@ -28,8 +30,7 @@ export type FormValues = z.infer<typeof contactFormSchema>;
 
 export const NewContactForm = () => {
   const [step, setStep] = useQueryState("step", { defaultValue: "name" });
-
-  console.log("Step", step);
+  const [error, setError] = useState("");
 
   const setStepFn = (newStep: string) => {
     setStep(newStep);
@@ -40,16 +41,27 @@ export const NewContactForm = () => {
     defaultValues: {
       name: "",
       email: "",
-      whatRepresent: "",
-      businessName: "",
+      whatRepresent: "individual",
       interestedInService: "",
       consultationTime: "",
       query: "",
     },
   });
 
+  const [isPending, startTransition] = useTransition();
+
   const onSubmit = (values: FormValues) => {
-    console.log(values);
+    startTransition(async () => {
+      const response = await sendContactEmailAction(values);
+
+      if (response?.success) {
+        toast.success(response.message);
+        form.reset();
+        setStepFn("name");
+      } else {
+        toast.error(response.message);
+      }
+    });
   };
 
   return (
@@ -96,14 +108,23 @@ export const NewContactForm = () => {
 
               <div className="flex items-center justify-end">
                 <button
+                  type="button"
                   className="relative scale-100 overflow-hidden rounded-lg bg-gradient-to-br from-uppaye to-uppaye px-4 py-2 font-medium text-white transition-transform hover:scale-105 active:scale-95"
                   onClick={() => {
+                    if (form.watch("name") === "") {
+                      setError("Name is required");
+                      return;
+                    }
                     setStepFn("email");
+                    setError("");
                   }}
                 >
                   Next
                 </button>
               </div>
+              {step === "name" && error && (
+                <p className="text-red-500 text-sm mt-2">{error}</p>
+              )}
             </motion.div>
           )}
           {step === "email" && (
@@ -144,6 +165,7 @@ export const NewContactForm = () => {
 
               <div className="flex items-center justify-between">
                 <button
+                  type="button"
                   className="relative scale-100 overflow-hidden rounded-lg bg-gradient-to-br from-uppaye to-uppaye px-4 py-2 font-medium text-white transition-transform hover:scale-105 active:scale-95"
                   onClick={() => {
                     setStepFn("name");
@@ -153,14 +175,23 @@ export const NewContactForm = () => {
                 </button>
 
                 <button
+                  type="button"
                   className="relative scale-100 overflow-hidden rounded-lg bg-gradient-to-br from-uppaye to-uppaye px-4 py-2 font-medium text-white transition-transform hover:scale-105 active:scale-95"
                   onClick={() => {
+                    if (form.watch("email") === "") {
+                      setError("Email is required");
+                      return;
+                    }
                     setStepFn("represent");
+                    setError("");
                   }}
                 >
                   Next
                 </button>
               </div>
+              {step === "email" && error && (
+                <p className="text-red-500 text-sm mt-2">{error}</p>
+              )}
             </motion.div>
           )}
           {step === "represent" && (
@@ -189,10 +220,32 @@ export const NewContactForm = () => {
               <label htmlFor="represent" className="mb-3">
                 Are You an Individual or a Business
               </label>
-              <div>Individual or Business</div>
+              <div>
+                <div className="radio-input">
+                  <label className="label">
+                    <input
+                      type="radio"
+                      id="value-1"
+                      value="individual"
+                      {...form.register("whatRepresent")}
+                    />
+                    <p className="text">Individual</p>
+                  </label>
+                  <label className="label">
+                    <input
+                      type="radio"
+                      id="value-2"
+                      value="business"
+                      {...form.register("whatRepresent")}
+                    />
+                    <p className="text">Business</p>
+                  </label>
+                </div>
+              </div>
 
               <div className="flex items-center justify-between">
                 <button
+                  type="button"
                   className="relative scale-100 overflow-hidden rounded-lg bg-gradient-to-br from-uppaye to-uppaye px-4 py-2 font-medium text-white transition-transform hover:scale-105 active:scale-95"
                   onClick={() => {
                     setStepFn("email");
@@ -202,13 +255,22 @@ export const NewContactForm = () => {
                 </button>
 
                 <button
+                  type="button"
                   className="relative scale-100 overflow-hidden rounded-lg bg-gradient-to-br from-uppaye to-uppaye px-4 py-2 font-medium text-white transition-transform hover:scale-105 active:scale-95"
                   onClick={() => {
+                    if (form.watch("whatRepresent") === "") {
+                      setError("Please select an option");
+                      return;
+                    }
                     setStepFn("services");
+                    setError("");
                   }}
                 >
                   Next
                 </button>
+                {step === "represent" && error && (
+                  <p className="text-red-500 text-sm mt-2">{error}</p>
+                )}
               </div>
             </motion.div>
           )}
@@ -239,7 +301,12 @@ export const NewContactForm = () => {
                 Service You're Interested In:
               </label>
               <div>
-                <Select>
+                <Select
+                  value={form.watch("interestedInService")}
+                  onValueChange={(value) => {
+                    form.setValue("interestedInService", value);
+                  }}
+                >
                   <SelectTrigger
                     id="size"
                     className={cn(
@@ -251,8 +318,54 @@ export const NewContactForm = () => {
                   </SelectTrigger>
                   <SelectContent>
                     {[
-                      { value: "Service 1", label: "Service 1" },
-                      { value: "Service 2", label: "Service 2" },
+                      {
+                        value: "Wealth Management",
+                        label: "Wealth Management",
+                      },
+                      {
+                        value: "Retirement Planning",
+                        label: "Retirement Planning",
+                      },
+                      {
+                        value: "Tax Planning and Preparation",
+                        label: "Tax Planning and Preparation",
+                      },
+                      {
+                        value: "Estate Planning",
+                        label: "Estate Planning",
+                      },
+                      {
+                        value: "Know Your Policy",
+                        label: "Know Your Policy",
+                      },
+                      {
+                        value: "Insurance Planning",
+                        label: "Insurance Planning",
+                      },
+                      {
+                        value: "Claims Solutions",
+                        label: "Claims Solutions",
+                      },
+                      {
+                        value: "Corporate Financial Advisory",
+                        label: "Corporate Financial Advisory",
+                      },
+                      {
+                        value: "Business Planning and Strategy",
+                        label: "Business Planning and Strategy",
+                      },
+                      {
+                        value: "Tax Compliance and Strategy",
+                        label: "Tax Compliance and Strategy",
+                      },
+                      {
+                        value: "Employee Benefits Planning",
+                        label: "Employee Benefits Planning",
+                      },
+                      {
+                        value: "Startup Financial Services",
+                        label: "Startup Financial Services",
+                      },
                     ].map((item) => (
                       <SelectItem key={item.value} value={item.value}>
                         {item.label}
@@ -264,6 +377,7 @@ export const NewContactForm = () => {
 
               <div className="flex items-center justify-between">
                 <button
+                  type="button"
                   className="relative scale-100 overflow-hidden rounded-lg bg-gradient-to-br from-uppaye to-uppaye px-4 py-2 font-medium text-white transition-transform hover:scale-105 active:scale-95"
                   onClick={() => {
                     setStepFn("represent");
@@ -273,14 +387,23 @@ export const NewContactForm = () => {
                 </button>
 
                 <button
+                  type="button"
                   className="relative scale-100 overflow-hidden rounded-lg bg-gradient-to-br from-uppaye to-uppaye px-4 py-2 font-medium text-white transition-transform hover:scale-105 active:scale-95"
                   onClick={() => {
+                    if (form.watch("interestedInService") === "") {
+                      setError("Please select a service");
+                      return;
+                    }
                     setStepFn("time");
+                    setError("");
                   }}
                 >
                   Next
                 </button>
               </div>
+              {step === "services" && error && (
+                <p className="text-red-500 text-sm mt-2">{error}</p>
+              )}
             </motion.div>
           )}
           {step === "time" && (
@@ -310,7 +433,12 @@ export const NewContactForm = () => {
                 Preferred Consultation Time
               </label>
               <div>
-                <Select>
+                <Select
+                  value={form.watch("consultationTime")}
+                  onValueChange={(value) => {
+                    form.setValue("consultationTime", value);
+                  }}
+                >
                   <SelectTrigger
                     id="size"
                     className={cn(
@@ -337,6 +465,7 @@ export const NewContactForm = () => {
 
               <div className="flex items-center justify-between">
                 <button
+                  type="button"
                   className="relative scale-100 overflow-hidden rounded-lg bg-gradient-to-br from-uppaye to-uppaye px-4 py-2 font-medium text-white transition-transform hover:scale-105 active:scale-95"
                   onClick={() => {
                     setStepFn("services");
@@ -346,14 +475,23 @@ export const NewContactForm = () => {
                 </button>
 
                 <button
+                  type="button"
                   className="relative scale-100 overflow-hidden rounded-lg bg-gradient-to-br from-uppaye to-uppaye px-4 py-2 font-medium text-white transition-transform hover:scale-105 active:scale-95"
                   onClick={() => {
+                    if (form.watch("consultationTime") === "") {
+                      setError("Please select a time");
+                      return;
+                    }
                     setStepFn("query");
+                    setError("");
                   }}
                 >
                   Next
                 </button>
               </div>
+              {step === "time" && error && (
+                <p className="text-red-500 text-sm mt-2">{error}</p>
+              )}
             </motion.div>
           )}
 
@@ -391,6 +529,7 @@ export const NewContactForm = () => {
 
               <div className="flex items-center justify-between">
                 <button
+                  type="button"
                   className="relative scale-100 overflow-hidden rounded-lg bg-gradient-to-br from-uppaye to-uppaye px-4 py-2 font-medium text-white transition-transform hover:scale-105 active:scale-95"
                   onClick={() => {
                     setStepFn("time");
@@ -399,7 +538,37 @@ export const NewContactForm = () => {
                   Back
                 </button>
 
-                <button className="relative scale-100 overflow-hidden rounded-lg bg-gradient-to-br from-uppaye to-uppaye px-4 py-2 font-medium text-white transition-transform hover:scale-105 active:scale-95">
+                <button
+                  className="relative scale-100 overflow-hidden rounded-lg bg-gradient-to-br from-uppaye to-uppaye px-4 py-2 font-medium text-white transition-transform hover:scale-105 active:scale-95 flex items-center gap-1 disabled:opacity-50"
+                  type="submit"
+                  disabled={isPending}
+                >
+                  {isPending && (
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="22"
+                      height="22"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        fill="currentColor"
+                        d="M12,1A11,11,0,1,0,23,12,11,11,0,0,0,12,1Zm0,19a8,8,0,1,1,8-8A8,8,0,0,1,12,20Z"
+                        opacity=".25"
+                      />
+                      <path
+                        fill="currentColor"
+                        d="M10.14,1.16a11,11,0,0,0-9,8.92A1.59,1.59,0,0,0,2.46,12,1.52,1.52,0,0,0,4.11,10.7a8,8,0,0,1,6.66-6.61A1.42,1.42,0,0,0,12,2.69h0A1.57,1.57,0,0,0,10.14,1.16Z"
+                      >
+                        <animateTransform
+                          attributeName="transform"
+                          dur="0.75s"
+                          repeatCount="indefinite"
+                          type="rotate"
+                          values="0 12 12;360 12 12"
+                        />
+                      </path>
+                    </svg>
+                  )}
                   Submit
                 </button>
               </div>

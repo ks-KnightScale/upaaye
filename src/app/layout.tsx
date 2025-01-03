@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
+import { Toaster } from "sonner";
 
 import "../styles/globals.css";
 import { GlassNavigation } from "./_components/Header";
@@ -22,6 +23,7 @@ export default function RootLayout({
       <body className={inter.className}>
         <GlassNavigation />
         {children}
+        <Toaster />
         <Footer />
       </body>
     </html>
