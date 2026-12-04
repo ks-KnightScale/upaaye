@@ -7,7 +7,7 @@ const Footer = () => {
       <div className="mx-auto grid w-full max-w-6xl grid-cols-2 gap-12 md:grid-cols-[1fr,_175px,_175px,_175px]">
         <div className="flex flex-col items-start gap-4">
           <div className="relative">
-            <Image src="/logo.png" alt="Logo" width={100} height={100} />
+            <Image src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/logo.png`} alt="Logo" width={100} height={100} />
           </div>
         </div>
 

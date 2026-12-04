@@ -15,7 +15,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/core/components/ui/Select";
-import { sendContactEmailAction } from "./email-action";
 
 const contactFormSchema = z.object({
   name: z.string(),
@@ -51,16 +50,24 @@ export const NewContactForm = () => {
   const [isPending, startTransition] = useTransition();
 
   const onSubmit = (values: FormValues) => {
-    startTransition(async () => {
-      const response = await sendContactEmailAction(values);
+    startTransition(() => {
+      const body = [
+        `Name: ${values.name}`,
+        `Email: ${values.email}`,
+        `Individual / Business: ${values.whatRepresent}`,
+        `Interested in: ${values.interestedInService}`,
+        `Preferred consultation time: ${values.consultationTime}`,
+        "",
+        values.query,
+      ].join("\n");
 
-      if (response?.success) {
-        toast.success(response.message);
-        form.reset();
-        setStepFn("name");
-      } else {
-        toast.error(response.message);
-      }
+      window.location.href = `mailto:upaayeconsultingmaster@gmail.com?subject=${encodeURIComponent(
+        `Contact: ${values.name}`
+      )}&body=${encodeURIComponent(body)}`;
+
+      toast.success("Opening your email app to send the query.");
+      form.reset();
+      setStepFn("name");
     });
   };
 

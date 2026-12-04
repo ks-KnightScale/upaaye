@@ -106,7 +106,7 @@ const Logo = () => (
     href="/"
     className="relative left-0 top-[50%] z-10 text-4xl font-black text-white mix-blend-overlay md:absolute md:left-[50%] md:-translate-x-[50%] md:-translate-y-[48%]"
   >
-    <Image src="/logo.png" alt="Logo" width={100} height={100} />
+    <Image src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/logo.png`} alt="Logo" width={100} height={100} />
   </Link>
 );
 
